@@ -10,7 +10,7 @@
       ],
       "cwd": "$ZED_WORKTREE_ROOT"
     },
-    "program": "$ZED_WORKTREE_ROOT/bin/main",
+    "program": "$ZED_WORKTREE_ROOT/build/main",
     "args": [
       "all"
     ],

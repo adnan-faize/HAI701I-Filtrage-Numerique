@@ -1,12 +1,12 @@
 #pragma once
 
-#include <stdlib.h>
 #include <stdint.h>
 #include <stdbool.h>
 
-struct config {
-    int32_t sampling_freq;
-    int16_t channels_nb;
-    size_t millis;
+typedef struct {
+    bool want_help;
+    bool verbose;
+    uint8_t bits;
+    double normalize;
     char* output_dir;
-};
+} config;

@@ -1,42 +1,26 @@
 #pragma once
 
-#include <stdio.h>
+#include <stdlib.h>
 #include <stdint.h>
-#include <stdbool.h>
+
+typedef struct wave* wave;
 
 typedef struct {
-    // chunck type
-    char file_type[4];
-    char file_id[4];
-    int32_t file_size;
-    // chunk format
-    char chunk_id[4];
-    int32_t chunk_size;
-    int16_t format;
-    int16_t channels_nb;
-    int32_t sampling_freq;
-    int32_t bytes_per_second;
-    int16_t bytes_per_sample;
-    int16_t depth;
-    // chunk data
-    char data_id[4];
-    int32_t data_size;
-    // data
-    uint8_t* data_8;
-    int16_t* data_16;
-    size_t data_nb;
-    // flags
-    bool is_data_8_allocated;
-    bool is_data_16_allocated;
-} wave;
+    uint16_t format;
+    uint16_t channels;
+    uint32_t sample_rate;
+    uint16_t bit_depth;
+    uint32_t byte_rate;
+    uint16_t block_align;
+    size_t frames_nb;
+    double duration_s;
+}* wave_info;
 
-extern wave* create_wave(wave* wav);
-extern wave* create_wave_u8(wave* wav, uint8_t* data_8, size_t data_nb, int16_t channels_nb, int32_t sampling_freq);
-extern wave* create_wave_i16(wave* wav, int16_t* data_16, size_t data_nb, int16_t channels_nb, int32_t sampling_freq);
-extern void destroy_wave(wave* wav);
+extern wave wave_create();
 
-extern uint8_t** wave_get_data_u8();
-extern int16_t** wave_get_data_i16();
+extern void wave_destroy(void* wav);
 
-extern int wave_write(wave* wav, char* filename);
-extern int wave_read(wave* wav, char* filename);
+extern wave_info wave_get_info(const wave wav);
+
+extern int wave_write(const wave wav, const char* filename);
+extern int wave_read(wave wav, const char* filename);
